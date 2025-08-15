@@ -1,6 +1,8 @@
 [![.NET Build](https://github.com/ouvreboite/openapi-to-mcp/actions/workflows/build_and_test.yml/badge.svg)](https://github.com/ouvreboite/openapi-to-mcp/actions/workflows/build_and_test.yml)
 [![NuGet](https://img.shields.io/nuget/dt/openapi-to-mcp?logo=nuget&label=NuGet&)](https://www.nuget.org/packages/openapi-to-mcp)
 
+[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/ouvreboite/openapi-to-mcp)](https://archestra.ai/mcp-catalog/ouvreboite__openapi-to-mcp)
+
 # openapi-to-mcp
 
 Use your OpenAPI specification to expose your API's endpoints as strongly typed tools.
