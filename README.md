@@ -50,6 +50,10 @@ dotnet tool install --global openapi-to-mcp
 ```
 Or download the executables from the [releases](https://github.com/ouvreboite/openapi-to-mcp/releases)
 
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/ouvreboite-openapi-to-mcp).
+
 ## Usage
 
 
