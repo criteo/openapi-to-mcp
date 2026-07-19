@@ -40,6 +40,31 @@ More complex example, using Github's API:
 
 This example use the bearer token auth (with a Github [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic)) and force the tool naming strategy to "verb and path", as Github's operation ids are not valid tool names.
 
+API key example for Xquik's public OpenAPI spec:
+
+```json
+{
+    "mcpServers": {
+        "xquik": {
+            "command": "openapi-to-mcp",
+            "args": [
+                "https://xquik.com/openapi.json",
+                "--api-key",
+                "<XQUIK_API_KEY>",
+                "--api-key-header",
+                "x-api-key",
+                "--tool-naming-strategy",
+                "verbandpath"
+            ]
+        }
+    }
+}
+```
+
+This example loads Xquik's hosted OpenAPI document and sends its API key through the required `x-api-key` header. The generic `--api-key-header` option also supports APIs that use another header name.
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
+
 ![Github demo](github_demo.gif)
 
 ## Install
@@ -64,6 +89,8 @@ Options:
   -t, --tool-naming-strategy <extension|extension_or_operationid_or_verbandpath|operationid|verbandpath>  How the tool name should be computed [default: extension_or_operationid_or_verbandpath]
   -h, --host-override                                                                                     Host override
   -b, --bearer-token                                                                                      Bearer token
+  -ak, --api-key                                                                                          API key
+  -akh, --api-key-header                                                                                  API key header name [default: x-api-key]
   -o2, --oauth-2-grant-type <client_credentials|password|refresh_token>                                   OAuth2 flow to be used
   -o2_tu, --oauth-2-token-url                                                                             OAuth2 token endpoint URL (override the one defined in your OpenAPI for your chosen OAuth2 flow)
   -o2_ci, --oauth-2-client-id                                                                             OAuth2 client id (for the client_credentials grant_type)
@@ -123,6 +150,10 @@ For example running `openapi-to-mcp https://petstore3.swagger.io/api/v3/openapi.
 
 A token can be provided as option `--bearer-token`. It'll be provided to all calls as the `Authorization: Bearer {token}` header.
 It'll also be provided when fetching a remote specification.
+
+### API key
+
+An API key can be provided with `--api-key`. It is sent through `x-api-key` by default. Use `--api-key-header` when an API expects another header name. The key is also provided when fetching a remote specification.
 
 ### OAuth2
 
